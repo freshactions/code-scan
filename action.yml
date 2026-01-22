@@ -1,0 +1,28 @@
+name: "Code Scan for Github Actions"
+description: "Code Scanner"
+author: "Freshworks Security Engineering"
+
+runs:
+  using: "composite"
+  steps:
+    - id: code-scan
+      name: Code Scan
+      run: |
+        #!/usr/bin/env bash
+        DOCKER_REGISTRY="ghcr.io"
+        DOCKER_REPO="${DOCKER_REGISTRY}/freshdesk"
+
+        IMAGE="cloak"
+        IMAGE_TAG="latest"
+        IMAGE="${DOCKER_REPO}/${IMAGE}:${IMAGE_TAG}"
+
+        docker login -u $GITHUB_ACTOR -p $GITHUB_TOKEN $DOCKER_REGISTRY
+
+        docker pull $IMAGE
+        docker logout $DOCKER_REGISTRY
+
+        mkdir scan_reports
+        docker run -v $(pwd):/src -v ./scan_reports:/output -e CLOAK_SNYK_TOKEN=$SNYK_TOKEN -e CLOAK_INPUT_REPO_PATH=/src -e CLOAK_OUTPUT_RESULT_PATH=/output $IMAGE
+
+        zip -r app_report.zip scan_reports
+        
