@@ -22,7 +22,7 @@ runs:
         docker logout $DOCKER_REGISTRY
 
         mkdir scan_reports
-        docker run -v $(pwd):/src -v ./scan_reports:/output -e CLOAK_SNYK_TOKEN=$SNYK_TOKEN -e CLOAK_INPUT_REPO_PATH=/src -e CLOAK_OUTPUT_RESULT_PATH=/output $IMAGE
+        docker run -v $(pwd):/src -v ./scan_reports:/output -e CLOAK_SNYK_TOKEN=$CLOAK_SNYK_TOKEN -e CLOAK_INPUT_REPO_PATH=/src -e CLOAK_OUTPUT_RESULT_PATH=/output $IMAGE
 
         zip -r app_report.zip scan_reports
         
