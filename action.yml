@@ -7,6 +7,7 @@ runs:
   steps:
     - id: code-scan
       name: Code Scan
+      shell: bash
       run: |
         #!/usr/bin/env bash
         DOCKER_REGISTRY="ghcr.io"
@@ -24,5 +25,5 @@ runs:
         mkdir scan_reports
         docker run -v $(pwd):/src -v ./scan_reports:/output -e CLOAK_SNYK_TOKEN=$CLOAK_SNYK_TOKEN -e CLOAK_INPUT_REPO_PATH=/src -e CLOAK_OUTPUT_RESULT_PATH=/output $IMAGE
 
-        zip -r app_report.zip scan_reports
+        zip -r app_report.zip scan_reports/security_scan_results
         
